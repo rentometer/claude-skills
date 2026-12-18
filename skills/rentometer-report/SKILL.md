@@ -58,6 +58,8 @@ curl -sSL -o "rentometer-report-$TOKEN.pdf" \
 
 Save to the user's current working directory by default; ask if they want a specific path.
 
+If the user wants a link instead of the file, call `/api/v1/download_pro_report` without `download=true` and give them the `href` of its `download` link. That href is the same endpoint with `download=true` and a signed `auth_key`, so it opens the PDF in a browser with no API key. It works for up to a year while the account keeps API access, and anyone holding it can open the report, so say so when handing it over. Never pass on an S3 or other storage URL: report PDFs are being made private, and old `s3.amazonaws.com/.../search_pdfs/...` links stop working.
+
 ## Errors
 
 - `400 Pro Report not requested` → call `/api/v1/request_pro_report` first (step 1)
